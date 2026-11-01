@@ -16,40 +16,46 @@
 
 I'm an AI Engineer at **SFEIR**, a French IT consulting firm, currently on mission at **Decathlon France** building **DaiLY**, a multi-agent HR assistant for 30,000+ employees in Google Chat. A systematic eval pipeline lifted its lead agent's rubric pass rate from ~60% to 97.7%. Before joining SFEIR, I spent five years inside Decathlon: first in France on internal HR tooling, then in the UK building the e-commerce marketplace platform that drove £2.6M GMV in 2024.
 
-I work embedded inside client teams, owning delivery end-to-end. My open-source projects tackle problems I've met running LLMs in production: privacy-safe RAG, cost attribution and quality evaluation.
+I work embedded inside client teams, owning delivery end-to-end. My open-source projects tackle problems I've met running LLMs in production: cost and routing, quality evaluation, privacy-safe RAG and multi-agent controls.
 
 - 🛠️ Multi-agent systems · RAG · LLMOps · evaluation pipelines
 - 🌍 🇫🇷 French (native) · 🇬🇧 English (C2) · 🇪🇸 Spanish
 
 ---
 
-## ✅ Live projects
+## ✅ Open-source projects
 
-Four open-source projects engineered to production standards: Pyright strict, 86–95% test coverage, CI and eval workflows on every push. Together they cover the three problems every team running LLMs hits:
-
-> - **Cost:** gateway tracks where the budget went; autopilot prevents it going to the wrong place
-> - **Quality:** detector catches quality drops when prompts change
-> - **Privacy:** guardian keeps personal data out of both the index and the response
+Six repos that work as one system for running LLMs in production: meter and route every call, keep personal data out, run agents with production controls, then turn their traces into eval cases that block a bad merge. Each repo keeps a written log of its design decisions.
 
 ### [llm-gateway](https://github.com/adel-saoud/llm-gateway)
-An OpenAI-compatible gateway that attributes spend across the four stages of a RAG pipeline (retrieval, reranking, generation, evaluation), so teams stop guessing which stage is eating their budget.
+An OpenAI-compatible gateway that splits LLM spend across the four stages of a RAG pipeline (retrieval, reranking, generation, evaluation), with provider fallback, circuit breakers and Redis rate limits.
 
-> **RAG-aware cost attribution · multi-provider fallback · circuit breakers · Redis rate limiting · 92% coverage**
+> **2.14 ms p50 gateway overhead per request; one worker holds 250 req/s at p99 6 ms** · [design decisions](https://github.com/adel-saoud/llm-gateway/blob/main/docs/adr/README.md)
 
 ### [llm-cost-autopilot](https://github.com/adel-saoud/llm-cost-autopilot)
-A two-stage router (embedding similarity, then DeBERTa zero-shot on ambiguous cases) that sends each request to the cheapest capable model, then an async verifier re-runs a sample on a stronger model and logs every routing disagreement to a correction dataset.
+A router the gateway can call to send each request to the cheapest capable model, with a background verifier that checks the cheap answers.
 
-> **94.6% agreement with a stronger-model verifier · 14.6% cost reduction on a 1,000-request load test · 95% coverage**
+> **1.3% cost reduction on 1,000 requests, 500 of them real NQ-Open questions (simulated pricing)** · [design decisions](https://github.com/adel-saoud/llm-cost-autopilot/blob/main/docs/adr/README.md)
 
 ### [llm-regression-detector](https://github.com/adel-saoud/llm-regression-detector)
-A CI quality gate that runs your LLM against a golden dataset on every PR, diffs accuracy with Wilson 95% confidence intervals, and blocks the merge when the drop is statistically real.
+A CI quality gate that scores your LLM on a golden dataset on every pull request and blocks the merge when the drop is statistically real, using Wilson 95% confidence intervals.
 
-> **-30pp regression detected automatically in CI · 86% coverage · GitHub Actions + Slack alerts**
+> **Flags a -30 pp drop (86.8% to 56.6%) as critical on the incident-triage demo (mock model)** · [design decisions](https://github.com/adel-saoud/llm-regression-detector/blob/main/docs/adr/README.md)
 
 ### [guardian-rag](https://github.com/adel-saoud/guardian-rag)
-A RAG pipeline with three-stage PII detection at ingestion (Presidio, GLiNER, then DeBERTa validation on low-confidence spans only) and a post-generation audit on every answer, designed around EU AI Act data-governance principles (Art. 10).
+A RAG pipeline that redacts PII at ingestion, screens queries and documents for prompt injection, and audits every answer before it reaches the user.
 
-> **100% PII recall · 0.93 precision on a 91-entity synthetic benchmark · 0 post-generation leaks · 93% coverage**
+> **100% PII recall, 0.93 precision on a 91-entity synthetic corpus** · [design decisions](https://github.com/adel-saoud/guardian-rag/blob/main/docs/adr/README.md)
+
+### [agent-mesh](https://github.com/adel-saoud/agent-mesh)
+A shopping and after-sales assistant built as a small multi-agent system (LangGraph coordinator, Pydantic AI specialists, A2A and MCP), with signed agent cards, human approval before any write and a kill switch per agent.
+
+> [design decisions](https://github.com/adel-saoud/agent-mesh/blob/main/docs/adr/README.md)
+
+### [trace-to-golden](https://github.com/adel-saoud/trace-to-golden)
+Turns traces from the gateway and agent-mesh into reviewed, PII-free golden cases that llm-regression-detector runs in CI.
+
+> [design decisions](https://github.com/adel-saoud/trace-to-golden/blob/main/docs/adr/README.md)
 
 ---
 
