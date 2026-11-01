@@ -2,9 +2,9 @@
 
 # Adel Saoud
 
-### AI & Software Engineer @ SFEIR · on mission at Decathlon France
+### Lead AI Engineer @ SFEIR · on mission at Decathlon France
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=780&lines=AI+Engineer+%C2%B7+SFEIR+%C2%B7+on+mission+at+Decathlon+France;Multi-agent+HR+assistant+%C2%B7+30%2C000%2B+employees+%C2%B7+97.7%25+rubric+pass;Agents+%C2%B7+Quality+%C2%B7+Cost+%C2%B7+Privacy)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=58A6FF&center=true&vCenter=true&width=780&lines=Lead+AI+Engineer+%C2%B7+SFEIR+%C2%B7+on+mission+at+Decathlon+France;Multi-agent+assistant+%C2%B7+30%2C000%2B+employees+%C2%B7+97%25%2B+rubric+pass;Agents+%C2%B7+Quality+%C2%B7+Cost+%C2%B7+Privacy)](https://git.io/typing-svg)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-adel--saoud-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/adel-saoud)
 
@@ -14,7 +14,7 @@
 
 ## About
 
-I'm an AI Engineer at **SFEIR**, a French IT consulting firm, currently on mission at **Decathlon France** building **DaiLY**, a multi-agent HR assistant for 30,000+ employees in Google Chat, answering in 5 languages. A systematic eval pipeline lifted its lead agent's rubric pass rate from ~60% to 97.7%. Before joining SFEIR, I spent five years inside Decathlon: first in France on internal HR tooling, then in the UK building the e-commerce marketplace platform that drove £2.6M GMV in 2024.
+I'm Lead AI Engineer at **SFEIR**, a French IT consulting firm, currently on mission at **Decathlon France** building **DaiLY**, Decathlon's multi-agent assistant for internal HR, Workday and training procedures. It runs in Google Chat, is available to 30,000+ employees and answers in 5 languages. A systematic eval pipeline lifted its lead agent's rubric pass rate from about 60% to over 97%. Before joining SFEIR, I spent more than four years inside Decathlon: first in France on internal HR tooling, then in the UK building the e-commerce marketplace platform that drove £2.6M GMV in 2024.
 
 I work embedded inside client teams, owning delivery end-to-end. My open-source projects tackle problems I've met running LLMs in production: cost and routing, quality evaluation, privacy-safe RAG and multi-agent controls.
 
@@ -62,10 +62,10 @@ Turns traces from the gateway and agent-mesh into reviewed, PII-free golden case
 ## 🏆 Missions
 
 ### DaiLY · GenAI mission @ Decathlon France (via SFEIR) · *2026 · proprietary*
-Lead developer on a multi-agent HR assistant in Google Chat serving 30,000+ employees in France, answering in 5 languages.
-- Coordinator + **4 specialized sub-agents** over the **A2A protocol** on Cloud Run, built on Google ADK and Gemini (Vertex AI)
+Lead AI Engineer on DaiLY, a multi-agent assistant for internal HR, Workday and training procedures in Google Chat, available to 30,000+ employees in France and answering in 5 languages. Built from scratch, in production since May 2026.
+- Coordinator + **4 specialized sub-agents** (2 in production, 2 in beta) over the **A2A protocol** on Cloud Run, built on Google ADK and Gemini (Vertex AI)
 - Vertex AI Search RAG pipeline over **100+ HR policy documents**, unifying HR knowledge scattered across **280+ internal tools**; every answer passes a grounding-evidence gate before reply
-- LLM-as-Judge eval pipeline: **600+ golden cases** across 4 agents + a coordinator routing suite; rubric pass lifted from **~60% to 97.7% on HR Knowledge**, 87–96% across the remaining agents
+- LLM-as-Judge eval pipeline: **800+ golden cases** across 4 agents + a coordinator routing suite, **92 to 100% rubric pass** per agent; the lead agent went from **about 60% to over 97%**
 - Production security: prompt-injection screening (Google Model Armor), signed agent-to-agent calls, fail-closed PII redaction on LLM traces, EU data residency
 - 2-layer production kill switch (5–10s Cloud Run cutoff + 30s TTL registry toggle, no redeploy) · keyless CI/CD via GitHub Actions + Workload Identity Federation
 - BigQuery observability tying answer quality to the exact prompt revision (per-prompt-hash, per-model, per-cost-center)
