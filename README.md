@@ -42,7 +42,7 @@ Built and ran Decathlon's e-commerce marketplace connector platform from London.
 - Glovo connector for Spain: **€528K GMV** since August 2025
 - Cloud Firestore logging that tracks **40,000+ product updates a day**
 - Onboarding time per new marketplace: **8 weeks → 4 weeks**
-- During my 2023 summer internship: a user-management interface in Google Apps Script that cut fraudulent transactions by **90% across the 90 UK stores**
+- User-management interface in Google Apps Script that cut fraudulent transactions by **90% across the 90 UK stores**
 
 ### Software Engineering · Decathlon France · *2021–2023 · proprietary*
 Automation of HR processes and internal tooling.
