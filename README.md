@@ -33,7 +33,7 @@ Technical lead of DaiLY, built from scratch as the only full-time developer: pro
 - **Evaluation:** **800+ golden test cases** scored with LLM-as-a-judge, **97% or more** per agent; the lead agent's score rose from **about 60% to over 97%** as the agent, the test cases and the scoring rules evolved. Failures diagnosed from production traces become new test cases, and CI blocks regressions
 - **Scale:** from **5 to 44 languages**; median response time cut by **more than a third** with a Gemini 3 migration and faster message delivery
 - **Security:** Google Model Armor guardrails, prompt-injection and jailbreak tests, IAM-secured calls between agents, fail-closed PII redaction on LLM traces, EU data residency, keyless CI/CD (GitHub Actions + Workload Identity Federation)
-- **Operations:** 2-layer kill switch (5–10s Cloud Run cutoff + 30s TTL registry toggle, no redeploy), production alerting in Terraform, answer quality tracked in BigQuery for each prompt version, 1,500+ automated tests
+- **Operations:** 2-layer kill switch (5–10s Cloud Run cutoff + 30s TTL registry toggle, no redeploy), production alerting in Terraform, answer quality signals tracked in BigQuery for each version of the routing prompt, 1,500+ automated tests
 - **Leadership:** 29 architecture decision records, technical alignment with Decathlon NL and ES on RAG architecture
 
 ### Marketplace platform · Software Engineer @ Decathlon UK · *2023–2026 · proprietary*
